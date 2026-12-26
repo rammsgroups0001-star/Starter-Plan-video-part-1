@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#ffffff" />
-    <title>DB 360 — Course Video Portal</title>
+    <title>DB 360 — Starter Plan Portal</title>
     <style>
       :root {
         --bg: #ffffff;
@@ -17,8 +17,10 @@
         --sky: #0284c7;
         --emerald: #047857;
         --emerald-bg: #ecfdf5;
-        --line: rgba(15, 23, 42, 0.09);
-        --shadow: 0 10px 26px rgba(16, 42, 107, 0.07);
+        --red: #b91c1c;
+        --red-bg: #fef2f2;
+        --line: rgba(15, 23, 42, 0.1);
+        --shadow: 0 12px 30px rgba(16, 42, 107, 0.08);
         --radius: 18px;
       }
 
@@ -44,12 +46,187 @@
         text-decoration: none;
       }
 
+      .hidden {
+        display: none !important;
+      }
+
       .wrap {
         max-width: 1120px;
         margin: 0 auto;
         padding: 0 16px;
       }
 
+      /* ===== PASSWORD LOCK GATE ===== */
+      .lock-screen {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 16px;
+      }
+
+      .lock-card {
+        width: 100%;
+        max-width: 430px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        padding: 30px 24px;
+        text-align: center;
+      }
+
+      .lock-brand {
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .lock-sub {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--sky);
+        margin-bottom: 18px;
+      }
+
+      .lock-icon {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 14px;
+        border-radius: 16px;
+        background: #eff6ff;
+        border: 1px solid rgba(29, 78, 216, 0.18);
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+      }
+
+      .lock-card h1 {
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+        letter-spacing: -0.02em;
+      }
+
+      .lock-desc {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .lock-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+      }
+
+      .input-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: -6px;
+      }
+
+      .pw-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .pw-input {
+        width: 100%;
+        padding: 12px 68px 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(15, 23, 42, 0.18);
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: #ffffff;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .pw-input:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      }
+
+      .toggle-pw {
+        position: absolute;
+        right: 8px;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 8px;
+        background: #f1f5f9;
+        color: var(--ink);
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .lock-error {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--red);
+        background: var(--red-bg);
+        border: 1px solid rgba(185, 28, 28, 0.2);
+        border-radius: 10px;
+        padding: 8px 12px;
+        text-align: center;
+      }
+
+      .lock-links {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.82rem;
+      }
+
+      .lock-note {
+        font-size: 0.73rem;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+        color: #ffffff;
+        border-color: transparent;
+      }
+
+      .btn-lg {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        border-radius: 12px;
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* ===== COURSE PORTAL ===== */
       .topbar {
         background: rgba(255, 255, 255, 0.94);
         border-bottom: 1px solid var(--line);
@@ -91,31 +268,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 8px 14px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        border: 1px solid var(--line);
-        background: #ffffff;
-        color: var(--ink);
-        cursor: pointer;
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, var(--blue-deep), var(--blue));
-        color: #ffffff;
-        border-color: transparent;
-      }
-
-      .btn:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
+        flex-wrap: wrap;
       }
 
       .course-head {
@@ -359,108 +512,188 @@
     </style>
   </head>
   <body>
-    <header class="topbar">
-      <div class="wrap topbar-inner">
-        <a href="https://db360.rammsgroups.in" class="brand">
-          <span class="brand-title">DB 360</span>
-          <span class="brand-sub">Powered by RAMMS GROUPS</span>
-        </a>
-        <div class="top-actions">
-          <a href="https://db360.rammsgroups.in" class="btn">← Back to DB 360</a>
+    <!-- ===== PASSWORD LOCK SCREEN (Bina password kuch bhi nahi dikhega) ===== -->
+    <section class="lock-screen" id="lockGate" aria-label="Portal Access Lock">
+      <div class="lock-card">
+        <div class="lock-brand">DB 360</div>
+        <div class="lock-sub">Powered by RAMMS GROUPS</div>
+
+        <div class="lock-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+
+        <span class="pill">Starter Plan • ₹149</span>
+        <h1>Enter Access Password</h1>
+        <p class="lock-desc">
+          This course portal is password protected. Enter the official access password shared after enrollment.
+        </p>
+
+        <form class="lock-form" id="lockForm" autocomplete="off">
+          <label class="input-label" for="pwInput">Course Password</label>
+          <div class="pw-row">
+            <input
+              id="pwInput"
+              type="password"
+              class="pw-input"
+              placeholder="Enter password"
+              required
+              autocapitalize="characters"
+              spellcheck="false"
+            />
+            <button type="button" class="toggle-pw" id="togglePwBtn">Show</button>
+          </div>
+
+          <div class="lock-error hidden" id="lockError" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="unlockBtn">
+            Unlock Course Portal
+          </button>
+        </form>
+
+        <div class="lock-links">
           <a
-            id="waSupportLink"
+            id="lockWaLink"
             href="https://wa.me/919123742511"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-primary"
+            class="btn btn-lg"
           >
-            WhatsApp Help
+            Need Password? Message on WhatsApp
+          </a>
+          <a href="https://db360.rammsgroups.in" style="color: #1d4ed8; font-weight: 700;">
+            ← Back to DB 360 Website
           </a>
         </div>
+
+        <p class="lock-note">
+          Single-buyer personal learning access only. Do not share your password.
+        </p>
       </div>
-    </header>
+    </section>
 
-    <main class="wrap">
-      <section class="course-head">
-        <span class="pill" id="courseTier">Starter Plan • ₹149</span>
-        <h1 id="courseTitle">ChatGPT Course Portal</h1>
-        <p id="courseSubtitle">Select any available part from the list to watch directly on this page.</p>
-      </section>
-
-      <section class="portal-grid">
-        <div class="card">
-          <div class="player-box" id="playerBox"></div>
-          <div class="now-playing">
-            <div class="now-meta">
-              <span class="tag-live" id="nowPartLabel">Part 1</span>
-              <span class="tag-time" id="nowDuration"></span>
-            </div>
-            <h2 id="nowTitle">Loading lesson...</h2>
-            <p id="nowNote"></p>
-            <div class="nav-controls">
-              <button type="button" class="btn" id="prevBtn">← Previous Part</button>
-              <button type="button" class="btn btn-primary" id="nextBtn">Next Part →</button>
-            </div>
+    <!-- ===== PROTECTED COURSE PORTAL ===== -->
+    <div id="courseApp" class="hidden">
+      <header class="topbar">
+        <div class="wrap topbar-inner">
+          <a href="https://db360.rammsgroups.in" class="brand">
+            <span class="brand-title">DB 360</span>
+            <span class="brand-sub">Powered by RAMMS GROUPS</span>
+          </a>
+          <div class="top-actions">
+            <a href="https://db360.rammsgroups.in" class="btn">← DB 360</a>
+            <button type="button" class="btn" id="lockOutBtn">Lock</button>
+            <a
+              id="waSupportLink"
+              href="https://wa.me/919123742511"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              WhatsApp Help
+            </a>
           </div>
         </div>
+      </header>
 
-        <aside class="card">
-          <div class="playlist-head">
-            <h3>Course Lessons</h3>
-            <span class="playlist-count" id="playlistCount">1 / 4 Live</span>
+      <main class="wrap">
+        <section class="course-head">
+          <span class="pill" id="courseTier">Starter Plan • ₹149</span>
+          <h1 id="courseTitle">ChatGPT Course Portal</h1>
+          <p id="courseSubtitle">Select any available part from the list to watch directly on this page.</p>
+        </section>
+
+        <section class="portal-grid">
+          <div class="card">
+            <div class="player-box" id="playerBox"></div>
+            <div class="now-playing">
+              <div class="now-meta">
+                <span class="tag-live" id="nowPartLabel">Part 1</span>
+                <span class="tag-time" id="nowDuration"></span>
+              </div>
+              <h2 id="nowTitle">Loading lesson...</h2>
+              <p id="nowNote"></p>
+              <div class="nav-controls">
+                <button type="button" class="btn" id="prevBtn">← Previous Part</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">Next Part →</button>
+              </div>
+            </div>
           </div>
-          <div class="part-list" id="partList"></div>
-        </aside>
-      </section>
-    </main>
 
-    <footer>
-      <div class="wrap">
-        DB 360 Course Portal • Powered by RAMMS GROUPS • Personal learning use only.
-      </div>
-    </footer>
+          <aside class="card">
+            <div class="playlist-head">
+              <h3>Course Lessons</h3>
+              <span class="playlist-count" id="playlistCount">1 / 4 Live</span>
+            </div>
+            <div class="part-list" id="partList"></div>
+          </aside>
+        </section>
+      </main>
+
+      <footer>
+        <div class="wrap">
+          DB 360 Course Portal • Powered by RAMMS GROUPS • Personal learning use only.
+        </div>
+      </footer>
+    </div>
 
     <script>
       const COURSE_CONFIG = {
         tier: 'Starter Plan • ₹149',
         title: 'ChatGPT Course Portal',
         subtitle: 'Select any available part from the list to watch directly on this page.',
-        whatsappNumber: '919123742511'
+        whatsappNumber: '919123742511',
+        storageKey: 'db360_starter149_unlocked',
       };
 
-      // Part 1 ka video link already added hai.
-      // Baad mein Part 2, 3, 4 ready hone par sirf unke videoUrl mein link paste kar dena.
+      // Starter Plan password (encoded form — raw password saaf text mein nahi dikhega)
+      // Current password: DB360-ST149-K8M4
+      // Agar kabhi jaldi password badalna ho to plainPasswordOverride mein naya password daal dena.
+      const AUTH_CONFIG = {
+        encodedPasswordCodes: [71, 69, 54, 57, 51, 48, 86, 87, 52, 55, 60, 48, 78, 59, 80, 55],
+        plainPasswordOverride: '',
+      };
+
+      // Part 1 ka YouTube video ID encoded rakha hai.
+      // Baad mein Part 2, 3, 4 add karne ke liye sirf unke videoUrl mein Unlisted YouTube link paste kar dena.
       const PARTS = [
         {
           partLabel: 'Part 1',
-          // Chahe to title badal kar 'How Companies Use AI Today' bhi rakh sakte ho
           title: 'Introduction & Getting Started',
           duration: 'Part 1 Video',
-          videoUrl: 'https://youtu.be/6Azqw4xARy0?si=qaIySn1rQcRf-btW',
-          note: 'Watch Part 1 carefully and practice the steps alongside the video.'
+          videoCodes: [57, 68, 125, 116, 122, 55, 123, 68, 85, 124, 51],
+          videoUrl: '',
+          note: 'Watch Part 1 carefully and practice the steps alongside the video.',
         },
         {
           partLabel: 'Part 2',
           title: 'Smart Prompting Basics',
           duration: 'Coming Soon',
           videoUrl: '',
-          note: 'Part 2 will be unlocked here once uploaded.'
+          note: 'Part 2 will be unlocked here once uploaded.',
         },
         {
           partLabel: 'Part 3',
           title: 'Daily Study & Work Workflows',
           duration: 'Coming Soon',
           videoUrl: '',
-          note: 'Part 3 will be unlocked here once uploaded.'
+          note: 'Part 3 will be unlocked here once uploaded.',
         },
         {
           partLabel: 'Part 4',
           title: 'Practical Examples & Next Steps',
           duration: 'Coming Soon',
           videoUrl: '',
-          note: 'Part 4 will be unlocked here once uploaded.'
-        }
+          note: 'Part 4 will be unlocked here once uploaded.',
+        },
       ];
+
+      function decodeCodes(codes) {
+        if (!Array.isArray(codes) || codes.length === 0) return '';
+        return codes.map((n) => String.fromCharCode(n - 3)).join('');
+      }
 
       function extractYouTubeId(input) {
         if (!input) return '';
@@ -472,14 +705,29 @@
         return match ? match[1] : '';
       }
 
-      document.getElementById('courseTier').textContent = COURSE_CONFIG.tier;
-      document.getElementById('courseTitle').textContent = COURSE_CONFIG.title;
-      document.getElementById('courseSubtitle').textContent = COURSE_CONFIG.subtitle;
-      document.getElementById('waSupportLink').href =
+      function checkPassword(rawInput) {
+        const entered = rawInput.trim();
+        const expected = AUTH_CONFIG.plainPasswordOverride
+          ? AUTH_CONFIG.plainPasswordOverride.trim()
+          : decodeCodes(AUTH_CONFIG.encodedPasswordCodes);
+        return entered.length > 0 && entered === expected;
+      }
+
+      const lockGate = document.getElementById('lockGate');
+      const courseApp = document.getElementById('courseApp');
+      const lockForm = document.getElementById('lockForm');
+      const pwInput = document.getElementById('pwInput');
+      const togglePwBtn = document.getElementById('togglePwBtn');
+      const lockError = document.getElementById('lockError');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const lockOutBtn = document.getElementById('lockOutBtn');
+
+      const waBase =
         'https://wa.me/' +
         COURSE_CONFIG.whatsappNumber +
         '?text=' +
-        encodeURIComponent('Hello DB 360 Team, I need help with ' + COURSE_CONFIG.title + '.');
+        encodeURIComponent('Hello DB 360 Team, I enrolled in ' + COURSE_CONFIG.tier + ' and need my access password.');
+      document.getElementById('lockWaLink').href = waBase;
 
       const playerBox = document.getElementById('playerBox');
       const partList = document.getElementById('partList');
@@ -491,20 +739,14 @@
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
 
-      const processedParts = PARTS.map((p) => ({
-        ...p,
-        videoId: extractYouTubeId(p.videoUrl)
-      }));
-
-      const liveCount = processedParts.filter((p) => p.videoId).length;
-      playlistCount.textContent = liveCount + ' / ' + processedParts.length + ' Live';
-
+      let processedParts = [];
       let currentIndex = 0;
+      let failedAttempts = 0;
+      let listenersBound = false;
 
       function renderPlayer(index) {
         currentIndex = index;
         const part = processedParts[index];
-
         playerBox.textContent = '';
 
         if (part.videoId) {
@@ -572,18 +814,94 @@
         });
       }
 
-      prevBtn.addEventListener('click', () => {
-        if (currentIndex > 0) renderPlayer(currentIndex - 1);
-      });
+      function unlockPortal() {
+        document.getElementById('courseTier').textContent = COURSE_CONFIG.tier;
+        document.getElementById('courseTitle').textContent = COURSE_CONFIG.title;
+        document.getElementById('courseSubtitle').textContent = COURSE_CONFIG.subtitle;
+        document.getElementById('waSupportLink').href =
+          'https://wa.me/' +
+          COURSE_CONFIG.whatsappNumber +
+          '?text=' +
+          encodeURIComponent('Hello DB 360 Team, I need help with ' + COURSE_CONFIG.title + '.');
 
-      nextBtn.addEventListener('click', () => {
-        const nextIdx = currentIndex + 1;
-        if (nextIdx < processedParts.length && processedParts[nextIdx].videoId) {
-          renderPlayer(nextIdx);
+        processedParts = PARTS.map((p) => {
+          const rawId = p.videoUrl ? extractYouTubeId(p.videoUrl) : decodeCodes(p.videoCodes);
+          return { ...p, videoId: rawId };
+        });
+
+        const liveCount = processedParts.filter((p) => p.videoId).length;
+        playlistCount.textContent = liveCount + ' / ' + processedParts.length + ' Live';
+
+        if (!listenersBound) {
+          prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) renderPlayer(currentIndex - 1);
+          });
+          nextBtn.addEventListener('click', () => {
+            const nextIdx = currentIndex + 1;
+            if (nextIdx < processedParts.length && processedParts[nextIdx].videoId) {
+              renderPlayer(nextIdx);
+            }
+          });
+          listenersBound = true;
         }
+
+        lockGate.classList.add('hidden');
+        courseApp.classList.remove('hidden');
+        renderPlayer(0);
+      }
+
+      function lockPortal() {
+        try {
+          sessionStorage.removeItem(COURSE_CONFIG.storageKey);
+        } catch {}
+        playerBox.textContent = '';
+        pwInput.value = '';
+        lockError.classList.add('hidden');
+        courseApp.classList.add('hidden');
+        lockGate.classList.remove('hidden');
+      }
+
+      togglePwBtn.addEventListener('click', () => {
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        togglePwBtn.textContent = isHidden ? 'Hide' : 'Show';
       });
 
-      renderPlayer(0);
+      lockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        lockError.classList.add('hidden');
+
+        if (checkPassword(pwInput.value)) {
+          failedAttempts = 0;
+          try {
+            sessionStorage.setItem(COURSE_CONFIG.storageKey, '1');
+          } catch {}
+          unlockPortal();
+          return;
+        }
+
+        failedAttempts += 1;
+        lockError.textContent = 'Incorrect password. Please check and try again.';
+        lockError.classList.remove('hidden');
+        unlockBtn.disabled = true;
+
+        const delayMs = failedAttempts >= 5 ? 3000 : 500;
+        window.setTimeout(() => {
+          unlockBtn.disabled = false;
+        }, delayMs);
+      });
+
+      lockOutBtn.addEventListener('click', lockPortal);
+
+      // Same tab mein refresh hone par buyer baar-baar logout na ho; naye tab mein password phir maangega
+      let alreadyUnlocked = false;
+      try {
+        alreadyUnlocked = sessionStorage.getItem(COURSE_CONFIG.storageKey) === '1';
+      } catch {}
+
+      if (alreadyUnlocked) {
+        unlockPortal();
+      }
     </script>
   </body>
 </html>
