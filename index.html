@@ -69,33 +69,22 @@
 
       .brand {
         display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .badge-logo {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        background: linear-gradient(135deg, var(--blue-deep), var(--sky));
-        color: #ffffff;
-        font-weight: 800;
-        font-size: 0.88rem;
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
+        flex-direction: column;
+        justify-content: center;
       }
 
       .brand-title {
-        font-size: 1rem;
+        font-size: 1.05rem;
         font-weight: 800;
         line-height: 1.1;
+        letter-spacing: -0.02em;
       }
 
       .brand-sub {
         font-size: 0.72rem;
         font-weight: 600;
         color: var(--sky);
+        margin-top: 2px;
       }
 
       .top-actions {
@@ -373,11 +362,8 @@
     <header class="topbar">
       <div class="wrap topbar-inner">
         <a href="https://db360.rammsgroups.in" class="brand">
-          <div class="badge-logo">DB</div>
-          <div>
-            <div class="brand-title">DB 360</div>
-            <div class="brand-sub">Powered by RAMMS GROUPS</div>
-          </div>
+          <span class="brand-title">DB 360</span>
+          <span class="brand-sub">Powered by RAMMS GROUPS</span>
         </a>
         <div class="top-actions">
           <a href="https://db360.rammsgroups.in" class="btn">← Back to DB 360</a>
@@ -398,7 +384,7 @@
       <section class="course-head">
         <span class="pill" id="courseTier">Starter Plan • ₹149</span>
         <h1 id="courseTitle">ChatGPT Course Portal</h1>
-        <p id="courseSubtitle">Watch all course parts right here inside this page.</p>
+        <p id="courseSubtitle">Select any available part from the list to watch directly on this page.</p>
       </section>
 
       <section class="portal-grid">
@@ -442,11 +428,12 @@
         whatsappNumber: '919123742511'
       };
 
-      // Part 1 mein aapka link already add kar diya hai.
+      // Part 1 ka video link already added hai.
       // Baad mein Part 2, 3, 4 ready hone par sirf unke videoUrl mein link paste kar dena.
       const PARTS = [
         {
           partLabel: 'Part 1',
+          // Chahe to title badal kar 'How Companies Use AI Today' bhi rakh sakte ho
           title: 'Introduction & Getting Started',
           duration: 'Part 1 Video',
           videoUrl: 'https://youtu.be/6Azqw4xARy0?si=qaIySn1rQcRf-btW',
