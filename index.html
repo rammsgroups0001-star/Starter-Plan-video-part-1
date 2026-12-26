@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>DB 360 — Course Video Portal</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #f6f9ff;
+        --ink: #0f172a;
+        --muted: #4b5c74;
+        --blue-deep: #102a6b;
+        --blue: #1d4ed8;
+        --sky: #0284c7;
+        --emerald: #047857;
+        --emerald-bg: #ecfdf5;
+        --line: rgba(15, 23, 42, 0.09);
+        --shadow: 0 10px 26px rgba(16, 42, 107, 0.07);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink);
+        background-color: #ffffff;
+        background-image:
+          radial-gradient(circle at 10% 0%, rgba(186, 230, 253, 0.35), transparent 34%),
+          radial-gradient(circle at 90% 10%, rgba(219, 234, 254, 0.38), transparent 36%);
+        min-height: 100vh;
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      .topbar {
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .badge-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--blue-deep), var(--sky));
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.88rem;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .brand-sub {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--sky);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+        color: #ffffff;
+        border-color: transparent;
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .course-head {
+        padding: 26px 0 18px;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid rgba(29, 78, 216, 0.16);
+        color: var(--blue);
+        font-size: 0.73rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+
+      .course-head h1 {
+        font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .course-head p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .portal-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 0.9fr;
+        gap: 20px;
+        padding-bottom: 42px;
+        align-items: start;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .player-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #0f172a;
+      }
+
+      .player-box iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .player-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        background: #f1f5f9;
+        color: var(--ink);
+        gap: 8px;
+      }
+
+      .player-placeholder strong {
+        font-size: 1.05rem;
+      }
+
+      .player-placeholder span {
+        font-size: 0.85rem;
+        color: var(--muted);
+        max-width: 420px;
+      }
+
+      .now-playing {
+        padding: 18px 20px;
+      }
+
+      .now-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+
+      .tag-live {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--emerald);
+        background: var(--emerald-bg);
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+
+      .tag-time {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .now-playing h2 {
+        font-size: 1.18rem;
+        margin-bottom: 6px;
+      }
+
+      .now-playing p {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .nav-controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .playlist-head {
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .playlist-head h3 {
+        font-size: 0.95rem;
+      }
+
+      .playlist-count {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--blue);
+      }
+
+      .part-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .part-item {
+        width: 100%;
+        text-align: left;
+        background: #ffffff;
+        border: none;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 16px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .part-item:last-child {
+        border-bottom: none;
+      }
+
+      .part-item:hover:not(:disabled) {
+        background: #f8fbff;
+      }
+
+      .part-item.active {
+        background: #eff6ff;
+        border-left: 4px solid var(--blue);
+        padding-left: 12px;
+      }
+
+      .part-item:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background: #fafafa;
+      }
+
+      .part-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--blue);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .part-title {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 2px;
+      }
+
+      .part-status {
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .status-ready {
+        background: var(--emerald-bg);
+        color: var(--emerald);
+      }
+
+      .status-soon {
+        background: #f1f5f9;
+        color: var(--muted);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 18px 0 28px;
+        text-align: center;
+        font-size: 0.79rem;
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .portal-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a href="https://db360.rammsgroups.in" class="brand">
+          <div class="badge-logo">DB</div>
+          <div>
+            <div class="brand-title">DB 360</div>
+            <div class="brand-sub">Powered by RAMMS GROUPS</div>
+          </div>
+        </a>
+        <div class="top-actions">
+          <a href="https://db360.rammsgroups.in" class="btn">← Back to DB 360</a>
+          <a
+            id="waSupportLink"
+            href="https://wa.me/919123742511"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            WhatsApp Help
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="course-head">
+        <span class="pill" id="courseTier">Starter Plan • ₹149</span>
+        <h1 id="courseTitle">ChatGPT Course Portal</h1>
+        <p id="courseSubtitle">Watch all course parts right here inside this page.</p>
+      </section>
+
+      <section class="portal-grid">
+        <div class="card">
+          <div class="player-box" id="playerBox"></div>
+          <div class="now-playing">
+            <div class="now-meta">
+              <span class="tag-live" id="nowPartLabel">Part 1</span>
+              <span class="tag-time" id="nowDuration"></span>
+            </div>
+            <h2 id="nowTitle">Loading lesson...</h2>
+            <p id="nowNote"></p>
+            <div class="nav-controls">
+              <button type="button" class="btn" id="prevBtn">← Previous Part</button>
+              <button type="button" class="btn btn-primary" id="nextBtn">Next Part →</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="playlist-head">
+            <h3>Course Lessons</h3>
+            <span class="playlist-count" id="playlistCount">1 / 4 Live</span>
+          </div>
+          <div class="part-list" id="partList"></div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        DB 360 Course Portal • Powered by RAMMS GROUPS • Personal learning use only.
+      </div>
+    </footer>
+
+    <script>
+      const COURSE_CONFIG = {
+        tier: 'Starter Plan • ₹149',
+        title: 'ChatGPT Course Portal',
+        subtitle: 'Select any available part from the list to watch directly on this page.',
+        whatsappNumber: '919123742511'
+      };
+
+      // Part 1 mein aapka link already add kar diya hai.
+      // Baad mein Part 2, 3, 4 ready hone par sirf unke videoUrl mein link paste kar dena.
+      const PARTS = [
+        {
+          partLabel: 'Part 1',
+          title: 'Introduction & Getting Started',
+          duration: 'Part 1 Video',
+          videoUrl: 'https://youtu.be/6Azqw4xARy0?si=qaIySn1rQcRf-btW',
+          note: 'Watch Part 1 carefully and practice the steps alongside the video.'
+        },
+        {
+          partLabel: 'Part 2',
+          title: 'Smart Prompting Basics',
+          duration: 'Coming Soon',
+          videoUrl: '',
+          note: 'Part 2 will be unlocked here once uploaded.'
+        },
+        {
+          partLabel: 'Part 3',
+          title: 'Daily Study & Work Workflows',
+          duration: 'Coming Soon',
+          videoUrl: '',
+          note: 'Part 3 will be unlocked here once uploaded.'
+        },
+        {
+          partLabel: 'Part 4',
+          title: 'Practical Examples & Next Steps',
+          duration: 'Coming Soon',
+          videoUrl: '',
+          note: 'Part 4 will be unlocked here once uploaded.'
+        }
+      ];
+
+      function extractYouTubeId(input) {
+        if (!input) return '';
+        const trimmed = input.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+        const match = trimmed.match(
+          /(?:youtu\.be\/|youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+        );
+        return match ? match[1] : '';
+      }
+
+      document.getElementById('courseTier').textContent = COURSE_CONFIG.tier;
+      document.getElementById('courseTitle').textContent = COURSE_CONFIG.title;
+      document.getElementById('courseSubtitle').textContent = COURSE_CONFIG.subtitle;
+      document.getElementById('waSupportLink').href =
+        'https://wa.me/' +
+        COURSE_CONFIG.whatsappNumber +
+        '?text=' +
+        encodeURIComponent('Hello DB 360 Team, I need help with ' + COURSE_CONFIG.title + '.');
+
+      const playerBox = document.getElementById('playerBox');
+      const partList = document.getElementById('partList');
+      const playlistCount = document.getElementById('playlistCount');
+      const nowPartLabel = document.getElementById('nowPartLabel');
+      const nowDuration = document.getElementById('nowDuration');
+      const nowTitle = document.getElementById('nowTitle');
+      const nowNote = document.getElementById('nowNote');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      const processedParts = PARTS.map((p) => ({
+        ...p,
+        videoId: extractYouTubeId(p.videoUrl)
+      }));
+
+      const liveCount = processedParts.filter((p) => p.videoId).length;
+      playlistCount.textContent = liveCount + ' / ' + processedParts.length + ' Live';
+
+      let currentIndex = 0;
+
+      function renderPlayer(index) {
+        currentIndex = index;
+        const part = processedParts[index];
+
+        playerBox.textContent = '';
+
+        if (part.videoId) {
+          const iframe = document.createElement('iframe');
+          iframe.src =
+            'https://www.youtube-nocookie.com/embed/' +
+            part.videoId +
+            '?rel=0&playsinline=1&modestbranding=1';
+          iframe.title = part.partLabel + ' - ' + part.title;
+          iframe.allow =
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          iframe.allowFullscreen = true;
+          playerBox.appendChild(iframe);
+        } else {
+          const box = document.createElement('div');
+          box.className = 'player-placeholder';
+          const heading = document.createElement('strong');
+          heading.textContent = part.partLabel + ' — Coming Soon';
+          const info = document.createElement('span');
+          info.textContent = 'This lesson will play right here once the video link is added.';
+          box.appendChild(heading);
+          box.appendChild(info);
+          playerBox.appendChild(box);
+        }
+
+        nowPartLabel.textContent = part.partLabel;
+        nowDuration.textContent = part.duration || '';
+        nowTitle.textContent = part.title;
+        nowNote.textContent = part.note || '';
+
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled =
+          index === processedParts.length - 1 || !processedParts[index + 1].videoId;
+
+        renderPlaylist();
+      }
+
+      function renderPlaylist() {
+        partList.textContent = '';
+        processedParts.forEach((part, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'part-item' + (idx === currentIndex ? ' active' : '');
+          if (!part.videoId && idx !== 0) btn.disabled = true;
+
+          const left = document.createElement('div');
+          const lbl = document.createElement('span');
+          lbl.className = 'part-label';
+          lbl.textContent = part.partLabel;
+          const ttl = document.createElement('span');
+          ttl.className = 'part-title';
+          ttl.textContent = part.title;
+          left.appendChild(lbl);
+          left.appendChild(ttl);
+
+          const status = document.createElement('span');
+          status.className = 'part-status ' + (part.videoId ? 'status-ready' : 'status-soon');
+          status.textContent = part.videoId ? 'Play' : 'Soon';
+
+          btn.appendChild(left);
+          btn.appendChild(status);
+          btn.addEventListener('click', () => renderPlayer(idx));
+          partList.appendChild(btn);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) renderPlayer(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const nextIdx = currentIndex + 1;
+        if (nextIdx < processedParts.length && processedParts[nextIdx].videoId) {
+          renderPlayer(nextIdx);
+        }
+      });
+
+      renderPlayer(0);
+    </script>
+  </body>
+</html>
